@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-300: #6ee7b7; /* emerald-mint accent */
+  --color-brand-400: #34d399;
+  --color-brand-500: #10b981; /* electric emerald green */
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+  --color-brand-800: #065f46;
+  --color-brand-900: #064e3b;
+  --color-brand-950: #020205; /* deepest obsidian void black */
+  
+  --color-slate-850: #0c0a0f;
+  --color-slate-900: #06050a;
+  --color-slate-950: #020104;
+  
+  --animate-pulse-glow: pulseGlow 3s ease-in-out infinite;
+  --animate-fade-in-up: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-over: slideOver 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-grid-move: gridMove 25s linear infinite;
+
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.6; filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.1)); }
+    50% { opacity: 1; filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.4)); }
+  }
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(30px) scale(0.95) rotate(-1deg); }
+    100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+  }
+  @keyframes slideOver {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(-0.5deg); }
+  }
+  @keyframes gridMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 30px 30px; }
+  }
+}
+
+body {
+  @apply bg-brand-950 text-slate-100 min-h-screen overflow-x-hidden antialiased;
+  font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.07) 0%, transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(139, 92, 246, 0.07) 0%, transparent 40%),
+    linear-gradient(to bottom, #020205, #000002);
+  position: relative;
+}
+
+/* Animated Grid Dot Overlay - Futuristic Matrix Style */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(16, 185, 129, 0.08) 1.5px, transparent 0);
+  background-size: 30px 30px;
+  animation: gridMove 40s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: radial-gradient(circle at 50% 50%, black, transparent 85%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black, transparent 85%);
+}
+
+/* New-Gen Scroll Reveal with scale/rotate adjustments */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(35px) scale(0.94) rotate(-1.5deg);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotate(0deg);
+}
+
+/* Custom Glassmorphism Styles */
+.glass {
+  background: rgba(4, 4, 10, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.glass-card {
+  background: rgba(6, 6, 15, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(16, 185, 129, 0.12);
+  box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.6);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-hover {
+  @apply transition-all duration-500 hover:border-brand-500/50 hover:shadow-[0_0_35px_rgba(16,185,129,0.18)] hover:-translate-y-1.5 hover:bg-slate-900/40;
+}
+
+.glass-input {
+  background: rgba(3, 3, 8, 0.8);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  @apply text-slate-100 rounded-xl px-4 py-3.5 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/40 transition-all duration-300 placeholder-slate-600 text-sm;
+}
+
+.glass-input:focus {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+}
+
+/* Gradient and Glows */
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-300 via-brand-500 to-purple-400 font-black;
+}
+
+.glow-btn {
+  @apply relative overflow-hidden bg-gradient-to-r from-brand-600 to-emerald-500 text-white font-bold px-6 py-3 rounded-xl transition-all duration-300 hover:shadow-[0_0_25px_rgba(16,185,129,0.5)] hover:brightness-110 active:scale-95 cursor-pointer;
+}
+
+.glow-btn-secondary {
+  @apply relative overflow-hidden bg-slate-950/90 text-slate-300 border border-emerald-500/20 font-bold px-6 py-3 rounded-xl transition-all duration-300 hover:border-emerald-500/40 hover:text-white active:scale-95 cursor-pointer hover:shadow-[0_0_20px_rgba(16,185,129,0.15)];
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(2, 2, 5, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.25);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.6);
+}
+
+/* Extra animations */
+.glow-card-active {
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.25);
+  border-color: rgba(16, 185, 129, 0.45) !important;
+}
+
+.feature-icon-container {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}

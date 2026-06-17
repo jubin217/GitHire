@@ -1,0 +1,80 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Job {
+  id                 String               @id @default(uuid())
+  role               String
+  description        String               @default("")
+  requiredSkills     String // JSON array: ["Node.js", "Docker"]
+  niceToHaveSkills   String // JSON array: ["AWS", "CI/CD"]
+  targetCount        Int                  @default(20)
+  createdAt          DateTime             @default(now())
+  matches            JobCandidateMatch[]
+}
+
+model Candidate {
+  id                 String               @id @default(uuid())
+  name               String
+  email              String
+  githubUrl          String
+  avatarUrl          String?
+  bio                String?
+  location           String?
+  createdAt          DateTime             @default(now())
+  matches            JobCandidateMatch[]
+  skills             CandidateSkill[]
+  repositories       RepositoryData[]
+}
+
+model JobCandidateMatch {
+  id                 String               @id @default(uuid())
+  jobId              String
+  candidateId        String
+  overallScore       Float
+  skillMatchScore    Float
+  complexityScore    Float
+  openSourceScore    Float
+  docQualityScore    Float
+  matchExplanation   String // Why selected? Text explanation
+  matchedAt          DateTime             @default(now())
+
+  job                Job                  @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  candidate          Candidate            @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@unique([jobId, candidateId])
+}
+
+model CandidateSkill {
+  id                 String               @id @default(uuid())
+  candidateId        String
+  skillName          String
+  proficiency        String // Expert, Intermediate, Beginner, None
+  evidence           String // JSON list of repositories/contributions
+  verificationStatus String // Verified, Low Evidence, No Evidence
+
+  candidate          Candidate            @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@unique([candidateId, skillName])
+}
+
+model RepositoryData {
+  id                 String               @id @default(uuid())
+  candidateId        String
+  name               String
+  description        String?
+  htmlUrl            String
+  languages          String // JSON array of languages
+  stars              Int                  @default(0)
+  forks              Int                  @default(0)
+  commitCount        Int                  @default(0)
+  openPrs            Int                  @default(0)
+  readmeSnippet      String? // Snippet of README contents
+
+  candidate          Candidate            @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+}

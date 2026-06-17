@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pydantic
+sentence-transformers
+scikit-learn
+numpy
+pandas
+spacy
+huggingface_hub
+httpx
+python-dotenv
